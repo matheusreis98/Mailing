@@ -68,7 +68,7 @@ R012,instituicao,Univ. Est. de Pedra Lunar,Universidade Estadual de Pedra Lunar,
 R012,nome_contato,larissa oliveira,Larissa Oliveira,regra,"espacos, caixa, titulo separado, 'SOBRENOME, Nome'"
 R012,email,Larissa.oliveira@UEPL.EDU.EXEMPLO,larissa.oliveira@uepl.edu.exemplo,regra,"minusculas, sem espacos, sem mailto:, sem pontuacao no fim"
 R012,telefone,36 39043837,+553639043837,regra,formato +55DDDNUMERO; ramal em coluna propria
-R013,instituicao,Federal do Vale do Cedro,Universidade Federal do Vale do Cedro,llm,LLM: 'Federal do Vale do Cedro' = 'Universidade Federal do Vale do Cedro' (confianca alta): O primeiro nome é uma forma abreviada que faz referência à mesma universidade federal.
+R013,instituicao,Federal do Vale do Cedro,Universidade Federal do Vale do Cedro,llm,LLM: 'Federal do Vale do Cedro' = 'Universidade Federal do Vale do Cedro' (confianca alta): O primeiro nome é uma forma abreviada que contém os elementos essenciais do segundo nome.
 R013,nome_contato,  Bruna  Dias ,Bruna Dias,regra,"espacos, caixa, titulo separado, 'SOBRENOME, Nome'"
 R013,telefone,(23) 99156-1636 ramal 236,+5523991561636,regra,formato +55DDDNUMERO; ramal em coluna propria
 R013,atualizado_em,09/2025,2025-09,regra,data em ISO (mes/ano vira AAAA-MM)

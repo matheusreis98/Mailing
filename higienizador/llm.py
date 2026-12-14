@@ -14,6 +14,7 @@ Princípios (o código decide, o LLM interpreta):
 from __future__ import annotations
 
 import json
+import re
 import os
 import time
 from dataclasses import dataclass, field
@@ -50,6 +51,8 @@ Tarefa: dizer se DOIS NOMES de instituição se referem à MESMA instituição.
 Critérios:
 - Siglas, abreviações (Univ., Fed., Est., Fac.), acentos, caixa e preposições
   (de/do/da) não mudam a instituição.
+- Uma sigla formada pelas iniciais das palavras do nome completo (ignorando
+  de/do/da) é evidência forte: ex. "UFXY" = "Universidade Federal de X Y".
 - "Federal" e "Estadual" são instituições DIFERENTES. Universidade, Centro
   Universitário, Faculdade, Escola Superior e Instituto são tipos diferentes:
   só trate como a mesma se houver evidência clara (por exemplo, a sigla).
@@ -119,6 +122,14 @@ class ComparadorDeInstituicoes:
         self.espera_erro_api = espera_erro_api
         self.historico: list[ResultadoComparacao] = []
 
+    def _espera(self, mensagem: str) -> float:
+        """Quanto esperar antes da nova tentativa: o tempo que a API pede
+        ('Please retry in 18.2s'), limitado a 60 s; senão, o padrão."""
+        if self.espera_erro_api == 0:
+            return 0
+        m = re.search(r"retry in ([\d.]+)s", mensagem)
+        return min(float(m.group(1)) + 1, 60.0) if m else self.espera_erro_api
+
     @property
     def total_chamadas(self) -> int:
         return sum(r.tentativas for r in self.historico)
@@ -135,10 +146,11 @@ class ComparadorDeInstituicoes:
             tentativas += 1
             try:
                 texto = self.gerador(INSTRUCAO_SISTEMA, conteudo, schema)
-            except Exception as erro:  # erro de rede/API: registra e tenta de novo
-                erros.append(f"tentativa {tentativas}: erro na chamada: {type(erro).__name__}: {erro}")
+            except Exception as erro:  # erro de rede/API (429 cota, 503 sobrecarga): registra e tenta de novo
+                mensagem = str(erro)
+                erros.append(f"tentativa {tentativas}: erro na chamada: {type(erro).__name__}: {mensagem[:160]}")
                 if tentativas < self.max_tentativas:
-                    time.sleep(self.espera_erro_api)
+                    time.sleep(self._espera(mensagem))
                 continue
             brutos.append(texto or "")
             try:
@@ -178,8 +190,15 @@ def gerador_gemini() -> Gerador:
         raise RuntimeError("GEMINI_API_KEY não definida. Copie .env.example para .env e preencha a chave.")
     cliente = genai.Client()
     modelo = nome_do_modelo()
+    # Cota gratuita: 15 chamadas/minuto. Espaçamos as chamadas para não estourar.
+    intervalo = float(os.getenv("GEMINI_INTERVALO_SEGUNDOS", "4.5"))
+    ultima = [0.0]
 
     def gerar(instrucao: str, conteudo: str, schema: dict) -> str:
+        falta = intervalo - (time.monotonic() - ultima[0])
+        if falta > 0:
+            time.sleep(falta)
+        ultima[0] = time.monotonic()
         resposta = cliente.models.generate_content(
             model=modelo,
             contents=conteudo,

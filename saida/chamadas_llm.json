@@ -11,13 +11,13 @@
         "instituicao_a": "Faculdade Porto Brisa",
         "instituicao_b": "Escola Superior de Tecnologia de Porto Brisa",
         "mesma_instituicao": false,
-        "motivo": "Os tipos institucionais (Faculdade vs Escola Superior) e os nomes são diferentes, não havendo evidência de que se trate da mesma instituição.",
+        "motivo": "Faculdade e Escola Superior sao tipos diferentes de instituicao sem evidencia de que sao a mesma.",
         "confianca": "alta"
       },
       "tentativas": 1,
       "erros": [],
       "brutos": [
-        "{\n  \"instituicao_a\": \"Faculdade Porto Brisa\",\n  \"instituicao_b\": \"Escola Superior de Tecnologia de Porto Brisa\",\n  \"mesma_instituicao\": false,\n  \"motivo\": \"Os tipos institucionais (Faculdade vs Escola Superior) e os nomes são diferentes, não havendo evidência de que se trate da mesma instituição.\",\n  \"confianca\": \"alta\"\n}"
+        "{\n  \"instituicao_a\": \"Faculdade Porto Brisa\",\n  \"instituicao_b\": \"Escola Superior de Tecnologia de Porto Brisa\",\n  \"mesma_instituicao\": false,\n  \"motivo\": \"Faculdade e Escola Superior sao tipos diferentes de instituicao sem evidencia de que sao a mesma.\",\n  \"confianca\": \"alta\"\n}"
       ]
     },
     {
@@ -30,13 +30,13 @@
         "instituicao_a": "Faculdade Porto Brisa",
         "instituicao_b": "Centro Universitário Porto Brisa",
         "mesma_instituicao": false,
-        "motivo": "Faculdade e Centro Universitário são tipos de instituições diferentes sem evidência clara de conversão pelo nome.",
+        "motivo": "Faculdade e Centro Universitário são tipos institucionais diferentes e não há evidência de equivalência pelos nomes.",
         "confianca": "alta"
       },
       "tentativas": 1,
       "erros": [],
       "brutos": [
-        "{\n  \"instituicao_a\": \"Faculdade Porto Brisa\",\n  \"instituicao_b\": \"Centro Universitário Porto Brisa\",\n  \"mesma_instituicao\": false,\n  \"motivo\": \"Faculdade e Centro Universitário são tipos de instituições diferentes sem evidência clara de conversão pelo nome.\",\n  \"confianca\": \"alta\"\n}"
+        "{\n  \"instituicao_a\": \"Faculdade Porto Brisa\",\n  \"instituicao_b\": \"Centro Universitário Porto Brisa\",\n  \"mesma_instituicao\": false,\n  \"motivo\": \"Faculdade e Centro Universitário são tipos institucionais diferentes e não há evidência de equivalência pelos nomes.\",\n  \"confianca\": \"alta\"\n}"
       ]
     },
     {
@@ -68,13 +68,13 @@
         "instituicao_a": "Federal do Vale do Cedro",
         "instituicao_b": "Universidade Federal do Vale do Cedro",
         "mesma_instituicao": true,
-        "motivo": "O primeiro nome é uma forma abreviada que faz referência à mesma universidade federal.",
+        "motivo": "O primeiro nome é uma forma abreviada que contém os elementos essenciais do segundo nome.",
         "confianca": "alta"
       },
       "tentativas": 1,
       "erros": [],
       "brutos": [
-        "{\n  \"instituicao_a\": \"Federal do Vale do Cedro\",\n  \"instituicao_b\": \"Universidade Federal do Vale do Cedro\",\n  \"mesma_instituicao\": true,\n  \"motivo\": \"O primeiro nome é uma forma abreviada que faz referência à mesma universidade federal.\",\n  \"confianca\": \"alta\"\n}"
+        "{\n  \"instituicao_a\": \"Federal do Vale do Cedro\",\n  \"instituicao_b\": \"Universidade Federal do Vale do Cedro\",\n  \"mesma_instituicao\": true,\n  \"motivo\": \"O primeiro nome é uma forma abreviada que contém os elementos essenciais do segundo nome.\",\n  \"confianca\": \"alta\"\n}"
       ]
     }
   ]

@@ -78,6 +78,14 @@ class TestComparador(unittest.TestCase):
         self.assertEqual((c.total_chamadas, len(c.historico)), (3, 2))
 
 
+class TestEsperaNoErroDeApi(unittest.TestCase):
+    def test_usa_o_tempo_pedido_pela_api_com_limite(self):
+        c = ComparadorDeInstituicoes(lambda *a: "", espera_erro_api=10)
+        self.assertEqual(c._espera("429 ... Please retry in 18.2s."), 19.2)
+        self.assertEqual(c._espera("429 ... Please retry in 300s."), 60.0)
+        self.assertEqual(c._espera("503 UNAVAILABLE"), 10)
+
+
 class TestPrompt(unittest.TestCase):
     def test_conteudo_so_tem_dados_de_instituicao_e_delimitados(self):
         conteudo = montar_conteudo("UFNT", "FANTEC", "Nova Tecnópolis", "SP")

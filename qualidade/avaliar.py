@@ -78,7 +78,7 @@ def registrar(resultados: list[dict], modelo: str, chamadas: int, quando: dateti
     registro = {"data": quando.isoformat(timespec="seconds"), "modelo": modelo,
                 "chamadas_llm": chamadas, "placar": p, "casos": resultados}
     arquivo_json = RESULTADOS / f"rodada_{carimbo}.json"
-    arquivo_json.write_text(json.dumps(registro, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    arquivo_json.write_text(json.dumps(registro, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     linhas = [
         f"# Rodada {registro['data']}",
@@ -100,7 +100,7 @@ def registrar(resultados: list[dict], modelo: str, chamadas: int, quando: dateti
         linhas += ["", "## Erros", ""]
         for r in erros:
             linhas.append(f"- **{r['id']}** esperado {r['aceitas']}, veio `{r['decisao']}`. Motivo do modelo: {r['motivo_modelo']}")
-    (RESULTADOS / f"rodada_{carimbo}.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    (RESULTADOS / f"rodada_{carimbo}.md").write_text("\n".join(linhas) + "\n", encoding="utf-8", newline="\n")
 
     historico = RESULTADOS / "historico.csv"
     novo = not historico.exists()
@@ -115,7 +115,7 @@ def registrar(resultados: list[dict], modelo: str, chamadas: int, quando: dateti
 
 
 def main() -> None:
-    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     load_dotenv(RAIZ / ".env")
     casos = carregar_casos()
     comparador = ComparadorDeInstituicoes(gerador_gemini())

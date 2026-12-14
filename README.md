@@ -40,6 +40,8 @@ Chamadas ao LLM: 4 para 4 pares:
 Saídas: saida\mailing_limpo.csv, saida\relatorio_de_mudancas.csv, saida\chamadas_llm.json
 ```
 
+A decisão dos dois pares de Porto Brisa pode variar entre `diferente` e `nao_resolvido` de uma rodada para outra (é o modelo). Os números do resumo não mudam: nos dois casos nenhuma candidata é confirmada e o R064 vai para revisão humana.
+
 5º comando (`avaliar.py`): uma linha por caso e o placar, perto de **15/17**, com **4/4** em "parecem iguais e não são" e **3/3** nos adversariais. A rodada fica registrada em `qualidade/resultados/`. As respostas do modelo podem variar entre rodadas: o histórico está em [qualidade/resultados/README.md](qualidade/resultados/README.md).
 
 ### Extras (sem gastar chamadas)
@@ -97,7 +99,7 @@ dados/ → [1. carregar] → [2. normalizar por regras] → [3. instituição e 
 
 - **Golden set** ([PLANO.md](PLANO.md#4-golden-set-critérios)): 12 pares (5 que parecem iguais e não são), 2 ambíguos e 3 adversariais.
   - As respostas esperadas foram escritas **antes** de ligar o LLM (commit `c49cb8c`) e nunca foram alteradas.
-  - Rodada de referência: **15/17**, com **4/4** "parecem iguais e não são" e **3/3** adversariais. O modelo **nunca** juntou instituições diferentes em nenhuma das 4 rodadas registradas.
+  - Rodada de referência: **15/17**, com **4/4** "parecem iguais e não são" e **3/3** adversariais. O modelo **nunca** juntou instituições diferentes em nenhuma das 5 rodadas registradas.
 - **Testes** (`tests/`): 58 testes sem chamar o modelo. Cobrem cada formato de telefone, e-mail, nome e data; as armadilhas dos dados; as observações maliciosas; o tratamento de resposta inválida, de erro de API e de confiança baixa; e o determinismo.
 
 ## Falha conhecida

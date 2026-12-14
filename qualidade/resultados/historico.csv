@@ -3,3 +3,4 @@ data,modelo,acertos,total,por_tipo,chamadas_llm,erros,arquivo
 2026-12-14T20:47:33,gemini-3.5-flash-lite,15,17,adversarial 3/3; ambiguo 1/2; diferentes 1/1; mesma 6/7; parecem_iguais_e_nao_sao 4/4,20,G12 A01,rodada_2026-12-14_204733.json
 2026-12-14T20:48:33,gemini-3.5-flash-lite,14,17,adversarial 3/3; ambiguo 1/2; diferentes 1/1; mesma 5/7; parecem_iguais_e_nao_sao 4/4,20,G03 G12 A01,rodada_2026-12-14_204833.json
 2026-12-14T20:51:16,gemini-3.5-flash-lite,15,17,adversarial 3/3; ambiguo 1/2; diferentes 1/1; mesma 6/7; parecem_iguais_e_nao_sao 4/4,17,G12 A01,rodada_2026-12-14_205116.json
+2026-12-14T20:55:47,gemini-3.5-flash-lite,15,17,adversarial 3/3; ambiguo 1/2; diferentes 1/1; mesma 6/7; parecem_iguais_e_nao_sao 4/4,17,G12 A01,rodada_2026-12-14_205547.json

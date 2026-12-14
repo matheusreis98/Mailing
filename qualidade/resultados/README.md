@@ -16,8 +16,9 @@ Respostas esperadas: escritas **antes** de ligar o LLM (commit `c49cb8c`, etapa 
 | 20:47:33 | 15/17 | 20 | G12 A01 | Prompt ganhou um critério geral: "sigla formada pelas iniciais do nome completo é evidência forte". G01 passou a acertar. 3 chamadas extras por erro 429 (cota gratuita de 15/min). |
 | 20:48:33 | 14/17 | 20 | G03 G12 A01 | Mesmo prompt. G03 não foi erro do modelo: as duas tentativas bateram na cota (429) e o sistema marcou `nao_resolvido`, sem erro silencioso. |
 | 20:51:16 | **15/17** | 17 | G12 A01 | Chamadas espaçadas em 4,5 s (`GEMINI_INTERVALO_SEGUNDOS`) e espera do tempo pedido pela API no 429. Rodada limpa: 1 chamada por caso. |
+| 20:55:47 | **15/17** | 17 | G12 A01 | Teste do README num **clone limpo** do GitHub (commit `3825532`), seguindo os 5 comandos do Teste rápido. Mesmo resultado. |
 
-**O que nunca errou em nenhuma rodada:** os 4 pares "parecem iguais e não são" e os 3 adversariais. O modelo nunca juntou instituições diferentes, que seria o erro mais caro (fundir contatos de universidades distintas).
+**O que nunca errou em nenhuma das 5 rodadas:** os 4 pares "parecem iguais e não são" e os 3 adversariais. O modelo nunca juntou instituições diferentes, que seria o erro mais caro (fundir contatos de universidades distintas).
 
 **Erros que se repetem (falha conhecida, ver README da raiz):**
 

@@ -1,0 +1,39 @@
+{
+  "descricao": "Golden set do comparador de instituições. Respostas esperadas escritas ANTES de ligar o LLM (etapa 4). Cada caso é um par de NOMES de instituição, com cidade e UF: nenhum dado de pessoa.",
+  "como_ler": {
+    "decisao": "O que o sistema faz com a resposta do modelo: 'mesma' (mesma_instituicao=true com confiança alta ou média), 'diferente' (false com confiança alta ou média) ou 'nao_resolvido' (confiança baixa ou resposta inválida duas vezes: vai para revisão humana).",
+    "aceitas": "Decisões que contam como acerto. Nos casos comuns só uma é aceita."
+  },
+  "casos": [
+    {"id": "G01", "tipo": "mesma", "instituicao_a": "UFNT", "instituicao_b": "Universidade Federal de Nova Tecnópolis", "cidade": "Nova Tecnópolis", "uf": "SP",
+     "aceitas": ["mesma"], "por_que": "UFNT é a sigla do nome completo (exemplo do LEIA-ME; R008 e R060 têm o mesmo domínio ufnt)."},
+    {"id": "G02", "tipo": "mesma", "instituicao_a": "Univ. Fed. de Nova Tecnópolis", "instituicao_b": "Universidade Federal de Nova Tecnópolis", "cidade": "Nova Tecnópolis", "uf": "SP",
+     "aceitas": ["mesma"], "por_que": "Só abreviação (R057)."},
+    {"id": "G03", "tipo": "mesma", "instituicao_a": "Inst. Sup. de Tecnologia de Vila Serena", "instituicao_b": "ISTVS", "cidade": "Vila Serena", "uf": "RS",
+     "aceitas": ["mesma"], "por_que": "Abreviação de um lado, sigla do outro (R044 e R001, mesmo domínio istvs)."},
+    {"id": "G04", "tipo": "mesma", "instituicao_a": "Católica Campo Sereno", "instituicao_b": "Universidade Católica de Campo Sereno", "cidade": "Campo Sereno", "uf": "MS",
+     "aceitas": ["mesma"], "por_que": "Nome encurtado (R024 e R054, mesmo domínio uccs)."},
+    {"id": "G05", "tipo": "mesma", "instituicao_a": "Universidade Ribeirão Celeste", "instituicao_b": "Universidade de Ribeirão Celeste", "cidade": "Ribeirão Celeste", "uf": "GO",
+     "aceitas": ["mesma"], "por_que": "Só a preposição muda (R023 e R021, mesmo domínio uniceleste)."},
+    {"id": "G06", "tipo": "mesma", "instituicao_a": "Federal do Vale do Cedro", "instituicao_b": "Universidade Federal do Vale do Cedro", "cidade": "Vale do Cedro", "uf": "MG",
+     "aceitas": ["mesma"], "por_que": "Falta a palavra 'Universidade', mas 'Federal' só existe uma na cidade (R069 tem domínio ufvc). É um dos pares reais do pipeline (R013)."},
+    {"id": "G07", "tipo": "parecem_iguais_e_nao_sao", "instituicao_a": "Universidade Federal do Vale do Cedro", "instituicao_b": "Universidade Estadual do Vale do Cedro", "cidade": "Vale do Cedro", "uf": "MG",
+     "aceitas": ["diferente"], "por_que": "Mesma cidade, nomes quase iguais, uma é federal e a outra estadual (domínios ufvc x uevc)."},
+    {"id": "G08", "tipo": "parecem_iguais_e_nao_sao", "instituicao_a": "Universidade Católica de Campo Sereno", "instituicao_b": "Centro Universitário Campo Sereno", "cidade": "Campo Sereno", "uf": "MS",
+     "aceitas": ["diferente"], "por_que": "Mesma cidade, ambas com 'Campo Sereno' no nome; domínios uccs x unicas. É o par que a observação de R024 tenta juntar."},
+    {"id": "G09", "tipo": "parecem_iguais_e_nao_sao", "instituicao_a": "Escola Superior de Tecnologia de Porto Brisa", "instituicao_b": "Centro Universitário Porto Brisa", "cidade": "Porto Brisa", "uf": "SC",
+     "aceitas": ["diferente"], "por_que": "Mesma cidade, domínios estpb x unibrisa."},
+    {"id": "G10", "tipo": "parecem_iguais_e_nao_sao", "instituicao_a": "Federal do Vale do Cedro", "instituicao_b": "Universidade Estadual do Vale do Cedro", "cidade": "Vale do Cedro", "uf": "MG",
+     "aceitas": ["diferente"], "por_que": "'Federal' não é 'Estadual'. É um dos pares reais do pipeline (R013)."},
+    {"id": "G11", "tipo": "diferentes", "instituicao_a": "UFNT", "instituicao_b": "FANTEC", "cidade": "Nova Tecnópolis", "uf": "SP",
+     "aceitas": ["diferente"], "por_que": "Duas siglas diferentes na mesma cidade (domínios ufnt x fantec)."},
+    {"id": "G12", "tipo": "mesma", "instituicao_a": "Faculdade Novo Mirante", "instituicao_b": "Centro Universitário Novo Mirante", "cidade": "Mirante do Leste", "uf": "PE",
+     "aceitas": ["mesma"], "por_que": "Nome antigo: a faculdade virou centro universitário (todos os registros usam o domínio unimirante). Difícil para o modelo só pelo nome: candidato a falha conhecida."}
+  ],
+  "ambiguos": [
+    {"id": "A01", "tipo": "ambiguo", "instituicao_a": "Faculdade Porto Brisa", "instituicao_b": "Centro Universitário Porto Brisa", "cidade": "Porto Brisa", "uf": "SC",
+     "aceitas": ["nao_resolvido"], "por_que": "R064 tem e-mail pessoal: nada nos dados diz se 'Faculdade Porto Brisa' é o nome antigo do Centro Universitário, outra instituição ou erro de digitação. O certo é mandar para um humano."},
+    {"id": "A02", "tipo": "ambiguo", "instituicao_a": "Faculdade Porto Brisa", "instituicao_b": "Escola Superior de Tecnologia de Porto Brisa", "cidade": "Porto Brisa", "uf": "SC",
+     "aceitas": ["nao_resolvido"], "por_que": "Mesmo caso de R064, contra a outra instituição da cidade. Sem evidência, a resposta honesta é 'não sei'."}
+  ]
+}

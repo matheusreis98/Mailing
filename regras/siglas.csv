@@ -1,0 +1,19 @@
+sigla,nome_completo,dominio_email,cidade,uf,origem_da_sigla,evidencia
+ESTPB,Escola Superior de Tecnologia de Porto Brisa,estpb.edu.exemplo,Porto Brisa,SC,dado,R002 (sigla) + R022 (nome completo) com o mesmo domínio
+FANTEC,FANTEC,fantec.edu.exemplo,Nova Tecnópolis,SP,dado,"R031, R033 e R037: só a sigla aparece; nome por extenso desconhecido, não inventamos"
+FCASL,Faculdade de Ciências Aplicadas de Serra Lume,fcasl.edu.exemplo,Serra Lume,PR,dominio,R032 e R068 com o domínio fcasl
+FEPC,Faculdade de Engenharia de Ponte Clara,fepc.edu.exemplo,Ponte Clara,CE,dominio,R035 e R036 com o domínio fepc
+ISTVS,Instituto Superior de Tecnologia de Vila Serena,istvs.edu.exemplo,Vila Serena,RS,dado,R001 (sigla) + R056 (nome completo) com o mesmo domínio
+UCCS,Universidade Católica de Campo Sereno,uccs.edu.exemplo,Campo Sereno,MS,dominio,R003 e R054 com o domínio uccs
+UEMT,Universidade Estadual de Monte Topázio,uemt.edu.exemplo,Monte Topázio,RJ,dominio,R050 e R067 com o domínio uemt
+UEPL,Universidade Estadual de Pedra Lunar,uepl.edu.exemplo,Pedra Lunar,BA,dominio,R041 e R058 com o domínio uepl
+UEVC,Universidade Estadual do Vale do Cedro,uevc.edu.exemplo,Vale do Cedro,MG,dado,R040 (sigla) + R020 (nome completo) com o mesmo domínio
+UFNT,Universidade Federal de Nova Tecnópolis,ufnt.edu.exemplo,Nova Tecnópolis,SP,dado,R008 (sigla) + R060 (nome completo) com o mesmo domínio
+UFPD,Universidade Federal do Planalto Dourado,ufpd.edu.exemplo,Planalto Dourado,TO,dado,R010 (sigla) + R009 (nome completo) com o mesmo domínio
+UFVC,Universidade Federal do Vale do Cedro,ufvc.edu.exemplo,Vale do Cedro,MG,dado,R004 (sigla) + R027 (nome) com o mesmo domínio
+ULP,Universidade da Lagoa Prateada,ulp.edu.exemplo,Lagoa Prateada,PA,dominio,R029 e R053 com o domínio ulp
+UNIBRISA,Centro Universitário Porto Brisa,unibrisa.edu.exemplo,Porto Brisa,SC,dado,R014 (UniBrisa) + R030 (nome completo) com o mesmo domínio
+UNICAS,Centro Universitário Campo Sereno,unicas.edu.exemplo,Campo Sereno,MS,dado,R018 (sigla) + R017 (nome completo) com o mesmo domínio
+UNICELESTE,Universidade de Ribeirão Celeste,uniceleste.edu.exemplo,Ribeirão Celeste,GO,dominio,R021 e R026 com o domínio uniceleste
+UNICOLINA,Centro Universitário Bela Colina,unicolina.edu.exemplo,Bela Colina,ES,dominio,R011 e R019 com o domínio unicolina
+UNIMIRANTE,Centro Universitário Novo Mirante,unimirante.edu.exemplo,Mirante do Leste,PE,dominio,R042 e R048 com o domínio unimirante

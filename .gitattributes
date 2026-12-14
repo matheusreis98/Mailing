@@ -1,0 +1,3 @@
+# Fim de linha fixo (LF) em todos os arquivos de texto:
+# assim a saída é idêntica byte a byte em qualquer máquina.
+* text=auto eol=lf

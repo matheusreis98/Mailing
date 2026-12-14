@@ -1,0 +1,18 @@
+# Segredos: a chave do Gemini fica só no .env local, nunca no git
+.env
+.env.*
+!.env.example
+
+# Ambiente virtual e cache do Python
+.venv/
+__pycache__/
+*.pyc
+
+# Editores e sistema
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# Observação: a pasta saida/ É versionada de propósito (dados fictícios),
+# para a banca ver o resultado sem precisar rodar.

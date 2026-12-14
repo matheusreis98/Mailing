@@ -1,0 +1,4 @@
+# Dependências do projeto (versões fixas para a demo ser reproduzível)
+google-genai==3.9.0
+python-dotenv==1.2.4
+pydantic==2.14.4

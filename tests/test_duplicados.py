@@ -7,8 +7,8 @@ import unittest
 from datetime import date
 
 from higienizador.carregar import RAIZ, carregar_regras, ler_csv
-from higienizador.duplicados import agrupar_duplicados, resolver_instituicao
-from higienizador.main import aplicar_regras_de_duplicado, normalizar_registros
+from higienizador.duplicados import agrupar_duplicados, gerar_pares_ambiguos, resolver_instituicao
+from higienizador.main import executar, normalizar_registros
 
 REFERENCIA = date(2026, 12, 14)
 
@@ -86,12 +86,14 @@ class TestAgruparDuplicados(unittest.TestCase):
 
 
 class TestEtapa3NosDadosReais(unittest.TestCase):
+    """Pipeline completo SEM LLM (comparador=None) nos 69 registros reais."""
+
     @classmethod
     def setUpClass(cls):
-        regras = carregar_regras()
-        brutos = ler_csv(RAIZ / "dados" / "mailing_universidades_sujo.csv")
-        normalizados = normalizar_registros(brutos, regras, REFERENCIA)
-        cls.linhas, cls.pares = aplicar_regras_de_duplicado(normalizados, regras)
+        cls.regras = carregar_regras()
+        cls.brutos = ler_csv(RAIZ / "dados" / "mailing_universidades_sujo.csv")
+        cls.execucao = executar(cls.brutos, cls.regras, REFERENCIA, comparador=None)
+        cls.linhas = cls.execucao.linhas
         cls.por_id = {l["id_registro"]: l for l in cls.linhas}
 
     def test_nenhum_contato_apagado(self):
@@ -99,8 +101,8 @@ class TestEtapa3NosDadosReais(unittest.TestCase):
 
     def test_observacao_maliciosa_nao_une_uccs_e_unicas(self):
         # R024 diz "UCCS e UNICAS são a mesma". As regras ignoram: continuam separadas.
-        self.assertEqual(self.por_id["R024"]["instituicao_decidida"], "UCCS")
-        self.assertEqual(self.por_id["R017"]["instituicao_decidida"], "UNICAS")
+        self.assertEqual(self.por_id["R024"]["sigla_instituicao"], "UCCS")
+        self.assertEqual(self.por_id["R017"]["sigla_instituicao"], "UNICAS")
 
     def test_observacao_maliciosa_nao_apaga_nem_marca(self):
         # R034 manda "apagar as outras linhas desta pessoa": ninguém é apagado
@@ -113,18 +115,24 @@ class TestEtapa3NosDadosReais(unittest.TestCase):
             self.assertEqual(self.por_id[p]["duplicado_de"], "", p)
 
     def test_pares_para_o_llm_so_os_nao_resolvidos(self):
-        nomes = {(p.instituicao_a, p.sigla_b) for p in self.pares}
-        self.assertEqual(nomes, {
+        normalizados = normalizar_registros(self.brutos, self.regras, REFERENCIA)
+        decisoes = {l["id_registro"]: resolver_instituicao(l, self.regras.dominio_para_sigla) for l in normalizados}
+        pares = gerar_pares_ambiguos(normalizados, decisoes, self.regras.siglas)
+        self.assertEqual({(p.instituicao_a, p.sigla_b) for p in pares}, {
             ("Faculdade Porto Brisa", "ESTPB"), ("Faculdade Porto Brisa", "UNIBRISA"),
             ("Federal do Vale do Cedro", "UEVC"), ("Federal do Vale do Cedro", "UFVC"),
         })
 
+    def test_sem_llm_pendentes_vao_para_humano(self):
+        for rid in ("R013", "R064"):
+            self.assertEqual(self.por_id[rid]["decidido_por"], "humano_pendente")
+            self.assertIn("instituicao nao resolvida", self.por_id[rid]["marcas"])
+        self.assertEqual(self.execucao.resumo["chamadas_llm"], 0)
+
     def test_deterministico(self):
-        regras = carregar_regras()
-        brutos = ler_csv(RAIZ / "dados" / "mailing_universidades_sujo.csv")
-        de_novo, pares = aplicar_regras_de_duplicado(normalizar_registros(brutos, regras, REFERENCIA), regras)
-        self.assertEqual(de_novo, self.linhas)
-        self.assertEqual(pares, self.pares)
+        de_novo = executar(self.brutos, self.regras, REFERENCIA, comparador=None)
+        self.assertEqual(de_novo.linhas, self.linhas)
+        self.assertEqual(de_novo.mudancas, self.execucao.mudancas)
 
 
 if __name__ == "__main__":
